@@ -1,8 +1,9 @@
 "use client";
-
+import React from "react";
 import { authClient } from "@/lib/auth-client";
 import { useForm } from "react-hook-form";
-
+import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { useState } from "react";
 const LoginPage = () => {
   const {
     register,
@@ -11,6 +12,7 @@ const LoginPage = () => {
     formState: { errors },
   } = useForm();
 
+const [isShowPassword, setIsShowPassword] = useState(false);
   const handleLoginFunc = async (data) => {
     console.log(data);
 
@@ -43,19 +45,27 @@ const LoginPage = () => {
           {errors.email && (
             <p className="text-red-500">{errors.email.message}</p>
           )}
-          <fieldset className="fieldset">
+          <fieldset className="fieldset relative">
             <legend className="fieldset-legend">Password</legend>
             <input
-              type="password"
+              type={isShowPassword ? "text" : "password"}
               className="input"
               name="password"
               placeholder="Type here password"
               {...register("password", { required: "Password is required" })}
             />
+            <span className="cursor-pointer absolute right-2 top-4 cursor-pointer" onClick={()=> setIsShowPassword(!isShowPassword)}> {isShowPassword ? <FaEye></FaEye> : <FaEyeSlash></FaEyeSlash> } </span>
             {errors.password && (
               <p className="text-red-500">{errors.password.message}</p>
             )}
           </fieldset>
+          <button
+            type="button"
+            className="btn btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl bg-slate-800 text-white"
+            onClick={() => setIsShowPassword(!isShowPassword)}
+          >
+            {isShowPassword ? "Hide" : "Show"} Password
+          </button>
           <button className="btn btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl bg-slate-800 text-white">
             Login
           </button>

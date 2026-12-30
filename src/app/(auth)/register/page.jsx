@@ -1,7 +1,9 @@
 "use client";
-
+import React from "react";
+import { useState } from "react";
 import { authClient } from "@/lib/auth-client";
 import { useForm } from "react-hook-form";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
 
 const RegisterPage = () => {
   const {
@@ -30,7 +32,7 @@ const RegisterPage = () => {
         alert("Registration successful! Please check your email to verify your account.");
     }
   };
-
+  const [isShowPassword, setIsShowPassword] = useState(false);
   return (
     <div className="container mx-auto flex justify-center items-center min-h-[80vh] bg-slate-100">
       <div className="p-4 rounded-xl bg-white ">
@@ -75,15 +77,16 @@ const RegisterPage = () => {
           {errors.email && (
             <p className="text-red-500">{errors.email.message}</p>
           )}
-          <fieldset className="fieldset">
+          <fieldset className="fieldset relative">
             <legend className="fieldset-legend">Password</legend>
             <input
-              type="password"
+              type={isShowPassword ? "text" : "password"}
               className="input"
               name="password"
               placeholder="Type here password"
               {...register("password", { required: "Password is required" })}
             />
+            <span className="cursor-pointer absolute right-9 top-4 cursor-pointer" onClick={()=> setIsShowPassword(!isShowPassword)}> {isShowPassword ? <FaEye></FaEye> : <FaEyeSlash></FaEyeSlash> } </span>
             {errors.password && (
               <p className="text-red-500">{errors.password.message}</p>
             )}
